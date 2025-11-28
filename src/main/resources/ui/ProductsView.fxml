@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ppzpulse.ui.ProductsController" spacing="8" style="-fx-padding: 12;">
+    <Label text="Products and Stock" styleClass="headline"/>
+
+    <ToolBar>
+        <Button text="🔍 Search" fx:id="btnSearch"/>
+        <Separator orientation="VERTICAL"/>
+        <Button text="Add"    fx:id="btnAdd"/>
+        <Button text="Edit"   fx:id="btnEdit"/>
+        <Button text="Delete" fx:id="btnDelete"/>
+        <Button text="Refresh" fx:id="btnRefresh"/>
+    </ToolBar>
+
+    <TableView fx:id="table" prefHeight="480">
+        <columns>
+            <TableColumn fx:id="colName"          text="Name"        prefWidth="180"/>
+            <TableColumn fx:id="colHSN"           text="HSN"         prefWidth="100"/>
+            <TableColumn fx:id="colUnit"          text="Unit"        prefWidth="80"/>
+            <TableColumn fx:id="colGst"           text="GST %"       prefWidth="80"/>
+            <TableColumn fx:id="colSalePrice"     text="Sale Price"  prefWidth="100"/>
+            <TableColumn fx:id="colPurchasePrice" text="Last Cost"   prefWidth="100"/>
+            <TableColumn fx:id="colStock"         text="Stock"       prefWidth="100"/>
+            <TableColumn fx:id="colMinStock"      text="Min Stock"   prefWidth="100"/>
+        </columns>
+    </TableView>
+</VBox>

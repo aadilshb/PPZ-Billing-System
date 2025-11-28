@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ppzpulse.ui.ReportsController" spacing="10" style="-fx-padding: 12;">
+    <Label text="Reports" styleClass="headline"/>
+
+    <ToolBar>
+        <Label text="From"/>
+        <DatePicker fx:id="dpFrom"/>
+        <Label text="To"/>
+        <DatePicker fx:id="dpTo"/>
+        <Label text="Group By"/>
+        <ComboBox fx:id="cbGroupBy" prefWidth="120"/>
+        <Button text="Refresh" fx:id="btnRefresh"/>
+        <Button text="Daily Detail PDF" fx:id="btnDailyPdf"/>
+        <Button text="Statement PDF" fx:id="btnStatementPdf"/>
+        <Button text="Low Stock Report" fx:id="btnLowStockPdf"/>
+    </ToolBar>
+
+    <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+            <Tab text="Sales Summary">
+                <TableView fx:id="tblSales">
+                    <columns>
+                        <TableColumn fx:id="colSKey" text="Day/Month" prefWidth="140"/>
+                        <TableColumn fx:id="colSTaxable" text="Taxable" prefWidth="120"/>
+                        <TableColumn fx:id="colSCGST" text="CGST" prefWidth="100"/>
+                        <TableColumn fx:id="colSSGSTUT" text="SGST/UTGST" prefWidth="120"/>
+                        <TableColumn fx:id="colSIGST" text="IGST" prefWidth="100"/>
+                        <TableColumn fx:id="colSGrand" text="Grand Total" prefWidth="130"/>
+                    </columns>
+                </TableView>
+            </Tab>
+            <Tab text="Purchases Summary">
+                <TableView fx:id="tblPurch">
+                    <columns>
+                        <TableColumn fx:id="colPKey" text="Day/Month" prefWidth="140"/>
+                        <TableColumn fx:id="colPTaxable" text="Taxable" prefWidth="120"/>
+                        <TableColumn fx:id="colPCGST" text="CGST" prefWidth="100"/>
+                        <TableColumn fx:id="colPSGSTUT" text="SGST/UTGST" prefWidth="120"/>
+                        <TableColumn fx:id="colPIGST" text="IGST" prefWidth="100"/>
+                        <TableColumn fx:id="colPGrand" text="Grand Total" prefWidth="130"/>
+                    </columns>
+                </TableView>
+            </Tab>
+            <Tab text="Sales by Customer">
+                <TableView fx:id="tblByCustomer">
+                    <columns>
+                        <TableColumn fx:id="colCust" text="Customer" prefWidth="220"/>
+                        <TableColumn fx:id="colCTaxable" text="Taxable" prefWidth="120"/>
+                        <TableColumn fx:id="colCCGST" text="CGST" prefWidth="100"/>
+                        <TableColumn fx:id="colCSGSTUT" text="SGST/UTGST" prefWidth="120"/>
+                        <TableColumn fx:id="colCIGST" text="IGST" prefWidth="100"/>
+                        <TableColumn fx:id="colCGrand" text="Grand Total" prefWidth="130"/>
+                    </columns>
+                </TableView>
+            </Tab>
+            <Tab text="Purchases by Supplier">
+                <TableView fx:id="tblBySupplier">
+                    <columns>
+                        <TableColumn fx:id="colSupp" text="Supplier" prefWidth="220"/>
+                        <TableColumn fx:id="colSTaxable2" text="Taxable" prefWidth="120"/>
+                        <TableColumn fx:id="colSCGST2" text="CGST" prefWidth="100"/>
+                        <TableColumn fx:id="colSSGSTUT2" text="SGST/UTGST" prefWidth="120"/>
+                        <TableColumn fx:id="colSIGST2" text="IGST" prefWidth="100"/>
+                        <TableColumn fx:id="colSGrand2" text="Grand Total" prefWidth="130"/>
+                    </columns>
+                </TableView>
+            </Tab>
+            <Tab text="Ledgers">
+                <TabPane tabClosingPolicy="UNAVAILABLE">
+                    <tabs>
+                        <Tab text="Customer Ledger">
+                            <VBox spacing="8" style="-fx-padding:8;">
+                                <HBox spacing="8">
+                                    <Label text="Customer:"/>
+                                    <Label fx:id="lblCustSel" text="(All)" style="-fx-font-weight:bold; -fx-padding:0 6 0 6;"/>
+                                    <Button text="Search" fx:id="btnSearchCust"/>
+                                    <Button text="Clear" fx:id="btnClearCust"/>
+                                    <Label text="From"/>
+                                    <DatePicker fx:id="dpFromC"/>
+                                    <Label text="To"/>
+                                    <DatePicker fx:id="dpToC"/>
+                                    <Button text="Refresh" fx:id="btnRefreshC"/>
+                                    <Button text="Add Receipt" fx:id="btnAddReceipt"/>
+                                    <Button fx:id="btnOpenReceipt" text="Open Receipt PDF"/>
+                                </HBox>
+                                <TableView fx:id="tblCustomer" prefHeight="300">
+                                    <columns>
+                                        <TableColumn fx:id="colCDate" text="Date" prefWidth="120"/>
+                                        <TableColumn fx:id="colCType" text="Type" prefWidth="140"/>
+                                        <TableColumn fx:id="colCRef" text="Ref" prefWidth="180"/>
+                                        <TableColumn fx:id="colCDebit" text="Debit" prefWidth="100"/>
+                                        <TableColumn fx:id="colCCredit" text="Credit" prefWidth="100"/>
+                                        <TableColumn fx:id="colCRun" text="Running" prefWidth="120"/>
+                                    </columns>
+                                </TableView>
+                                <Label fx:id="lblCOutstanding" style="-fx-font-weight:bold;"/>
+                            </VBox>
+                        </Tab>
+                        <Tab text="Supplier Ledger">
+                            <VBox spacing="8" style="-fx-padding:8;">
+                                <HBox spacing="8">
+                                    <Label text="Supplier:"/>
+                                    <Label fx:id="lblSuppSel" text="(All)" style="-fx-font-weight:bold; -fx-padding:0 6 0 6;"/>
+                                    <Button text="Search" fx:id="btnSearchSupp"/>
+                                    <Button text="Clear" fx:id="btnClearSupp"/>
+                                    <Label text="From"/>
+                                    <DatePicker fx:id="dpFromS"/>
+                                    <Label text="To"/>
+                                    <DatePicker fx:id="dpToS"/>
+                                    <Button text="Refresh" fx:id="btnRefreshS"/>
+                                    <Button text="Add Payment" fx:id="btnAddPayment"/>
+                                    <Button fx:id="btnOpenPayment" text="Open Payment PDF"/>
+                                </HBox>
+                                <TableView fx:id="tblSupplier" prefHeight="300">
+                                    <columns>
+                                        <TableColumn fx:id="colSDate" text="Date" prefWidth="120"/>
+                                        <TableColumn fx:id="colSType" text="Type" prefWidth="140"/>
+                                        <TableColumn fx:id="colSRef" text="Ref" prefWidth="180"/>
+                                        <TableColumn fx:id="colSDebit" text="Debit" prefWidth="100"/>
+                                        <TableColumn fx:id="colSCredit" text="Credit" prefWidth="100"/>
+                                        <TableColumn fx:id="colSRun" text="Running" prefWidth="120"/>
+                                    </columns>
+                                </TableView>
+                                <Label fx:id="lblSOutstanding" style="-fx-font-weight:bold;"/>
+                            </VBox>
+                        </Tab>
+                    </tabs>
+                </TabPane>
+            </Tab>
+        </tabs>
+    </TabPane>
+</VBox>

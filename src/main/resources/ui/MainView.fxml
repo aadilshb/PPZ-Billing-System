@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ppzpulse.ui.MainController">
+
+    <!-- Top bar -->
+    <top>
+        <ToolBar>
+		    <Pane HBox.hgrow="ALWAYS"/>
+		    <Button text="Settings" fx:id="btnSettings"/>
+		    <Button text="Lock" fx:id="btnLock"/>
+		</ToolBar>
+    </top>
+
+    <!-- Sidebar -->
+    <left>
+        <VBox spacing="6" styleClass="sidebar">
+            <Label text="Navigation" styleClass="sidebar-title"/>
+            <Button text="Dashboard" fx:id="btnDashboard"   maxWidth="1.7976931348623157E308"/>
+            <Button text="Products"  fx:id="btnProducts"    maxWidth="1.7976931348623157E308"/>
+            <Button text="Customers" fx:id="btnCustomers"   maxWidth="1.7976931348623157E308"/>
+            <Button text="Suppliers" fx:id="btnSuppliers"   maxWidth="1.7976931348623157E308"/>
+            <Button text="Purchases" fx:id="btnPurchases"   maxWidth="1.7976931348623157E308"/>
+            <Button text="Purchase History" fx:id="btnPurchaseHistory" maxWidth="1.7976931348623157E308"/>
+            <Button text="Sales"     fx:id="btnSales"       maxWidth="1.7976931348623157E308"/>
+            <Button text="Sales History" fx:id="btnSalesHistory" maxWidth="1.7976931348623157E308"/>
+            <Button text="Reports" fx:id="btnReports" maxWidth="1.7976931348623157E308"/>
+            
+
+            
+        </VBox>
+    </left>
+
+    <!-- Content area -->
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-padding: 16;">
+            <Label text="Welcome to PPZ Pulse" styleClass="headline"/>
+        </StackPane>
+    </center>
+
+    <!-- Status bar -->
+    <bottom>
+        <HBox spacing="12" styleClass="statusbar" style="-fx-padding: 8;">
+            <Label fx:id="lblStatus" text="Ready."/>
+            <Pane HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblVersion" text="v0.1.0-SNAPSHOT"/>
+            <Label text="©AADIL SHIHAB" style="-fx-font-size: 10; -fx-text-fill: grey;"/>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ppzpulse.ui.DashboardController">
+
+    <!-- Title -->
+    <top>
+        <VBox>
+            <!-- Title Bar -->
+            <HBox alignment="CENTER_LEFT" style="-fx-background-color: #2c3e50; -fx-padding: 12;">
+                <Label text="📊 Dashboard"
+                       style="-fx-font-size: 20; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            </HBox>
+
+            <!-- Summary boxes (colorful) -->
+            <HBox spacing="20" alignment="CENTER">
+                <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+                <VBox style="-fx-background-color: linear-gradient(to bottom, #27ae60, #2ecc71); -fx-background-radius: 10; -fx-padding: 15;
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 6,0,0,2);
+                             -fx-pref-width:200; -fx-alignment:center;">
+                    <Label text="💰 Today's Sales" style="-fx-font-size: 14; -fx-text-fill: white;"/>
+                    <Label fx:id="lblSales" text="0"
+                           style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                </VBox>
+
+                <VBox style="-fx-background-color: linear-gradient(to bottom, #2980b9, #3498db); -fx-background-radius: 10; -fx-padding: 15;
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 6,0,0,2);
+                             -fx-pref-width:200; -fx-alignment:center;">
+                    <Label text="🛒 Today's Purchases" style="-fx-font-size: 14; -fx-text-fill: white;"/>
+                    <Label fx:id="lblPurchases" text="0"
+                           style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                </VBox>
+
+                <VBox style="-fx-background-color: linear-gradient(to bottom, #8e44ad, #9b59b6); -fx-background-radius: 10; -fx-padding: 15;
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 6,0,0,2);
+                             -fx-pref-width:200; -fx-alignment:center;">
+                    <Label text="👥 Customers" style="-fx-font-size: 14; -fx-text-fill: white;"/>
+                    <Label fx:id="lblCustomers" text="0"
+                           style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                </VBox>
+
+                <VBox style="-fx-background-color: linear-gradient(to bottom, #d35400, #e67e22); -fx-background-radius: 10; -fx-padding: 15;
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 6,0,0,2);
+                             -fx-pref-width:200; -fx-alignment:center;">
+                    <Label text="📦 Products" style="-fx-font-size: 14; -fx-text-fill: white;"/>
+                    <Label fx:id="lblProducts" text="0"
+                           style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Center: Quick actions + Low stock -->
+    <center>
+        <VBox spacing="20">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+            <!-- Quick Actions (simple, flat buttons) -->
+            <VBox style="-fx-background-color:#ffffff; -fx-background-radius:10; -fx-padding:15;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 4,0,0,1);">
+                <Label text="⚡ Quick Actions"
+                       style="-fx-font-size:15; -fx-font-weight:bold; -fx-text-fill:#2c3e50;"/>
+                <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-padding:10 0 0 0;">
+                    <Button fx:id="btnNewSale" text="➕ New Sale"
+                            style="-fx-background-color:transparent; -fx-text-fill:#3498db;
+                                   -fx-font-weight:bold; -fx-underline:true;"/>
+                    <Button fx:id="btnNewPurchase" text="🛒 New Purchase"
+                            style="-fx-background-color:transparent; -fx-text-fill:#27ae60;
+                                   -fx-font-weight:bold; -fx-underline:true;"/>
+                    <Button fx:id="btnDailyReport" text="📄 Daily Report"
+                            style="-fx-background-color:transparent; -fx-text-fill:#e67e22;
+                                   -fx-font-weight:bold; -fx-underline:true;"/>
+                </HBox>
+            </VBox>
+
+            <!-- Low Stock -->
+            <VBox style="-fx-background-color:#ffffff; -fx-background-radius:10; -fx-padding:15;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5,0,0,2);">
+                <Label fx:id="lblLowStock" text="Low Stock Alerts"
+                       style="-fx-font-size:15; -fx-font-weight:bold; -fx-text-fill:#c0392b;"/>
+                <TableView fx:id="tblLowStock" prefHeight="300">
+                    <columns>
+                        <TableColumn fx:id="colName" text="Product" prefWidth="200"/>
+                        <TableColumn fx:id="colHSN" text="HSN" prefWidth="100"/>
+                        <TableColumn fx:id="colStock" text="Stock" prefWidth="100"/>
+                        <TableColumn fx:id="colMin" text="Min Stock" prefWidth="100"/>
+                        <TableColumn fx:id="colUnit" text="Unit" prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ppzpulse.ui.SearchDialogController">
+
+    <top>
+        <VBox spacing="8" style="-fx-padding:10;">
+            <Label text="Search" style="-fx-font-size:13; -fx-font-weight:bold;"/>
+            <TextField fx:id="tfSearch" promptText="Type to filter..."/>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="table" prefHeight="400"/>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT" style="-fx-padding:10;">
+            <Button fx:id="btnAdd" text="Add New" />
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnOk" text="OK" defaultButton="true"/>
+            <Button fx:id="btnCancel" text="Cancel" cancelButton="true"/>
+        </HBox>
+    </bottom>
+</BorderPane>

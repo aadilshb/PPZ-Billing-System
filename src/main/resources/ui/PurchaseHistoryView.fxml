@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ppzpulse.ui.PurchaseHistoryController" spacing="10" style="-fx-padding: 12;">
+    <Label text="Purchase History" styleClass="headline"/>
+    <ToolBar>
+	    <Label text="Supplier"/>
+	    <Button fx:id="btnChooseSupplier" text="Choose Supplier"/>
+	    <Button fx:id="btnClearSupplier" text="Clear"/>
+	    <Label text="From"/>
+	    <DatePicker fx:id="dpFrom"/>
+	    <Label text="To"/>
+	    <DatePicker fx:id="dpTo"/>
+	    <Button text="Refresh" fx:id="btnRefresh"/>
+	    <Pane HBox.hgrow="ALWAYS"/>
+	    <Label text="Status" style="-fx-padding:0 6 0 6;"/>
+	    <ComboBox fx:id="cbStatus" prefWidth="120"/>
+	    <Button text="Cancel Purchase" fx:id="btnCancel"/>
+	</ToolBar>
+
+    <TableView fx:id="tablePurchases" prefHeight="260">
+    <columns>
+        <TableColumn fx:id="colDate" text="Date" prefWidth="110"/>
+        <TableColumn fx:id="colInvNo" text="Invoice No" prefWidth="140"/>
+        <TableColumn fx:id="colSupp" text="Supplier" prefWidth="220"/>
+        <TableColumn fx:id="colTaxable" text="Taxable" prefWidth="100"/>
+        <TableColumn fx:id="colCGST" text="CGST" prefWidth="90"/>
+        <TableColumn fx:id="colSGST" text="SGST/UTGST" prefWidth="110"/>
+        <TableColumn fx:id="colIGST" text="IGST" prefWidth="90"/>
+        <TableColumn fx:id="colGrand" text="Grand Total" prefWidth="110"/>
+        <TableColumn fx:id="colNotes" text="Notes" prefWidth="200"/>
+        <!-- ADDED: status column -->
+        <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+        <!-- ADDED: cancel reason column (hidden when Status=Active) -->
+        <TableColumn fx:id="colCancelReason" text="Cancel Reason" prefWidth="220"/>
+    </columns>
+</TableView>
+
+    <Label text="Items" styleClass="headline"/>
+
+    <TableView fx:id="tableItems" prefHeight="220">
+        <columns>
+            <TableColumn fx:id="colPName" text="Product" prefWidth="220"/>
+            <TableColumn fx:id="colHSN" text="HSN" prefWidth="100"/>
+            <TableColumn fx:id="colQty" text="Qty" prefWidth="80"/>
+            <TableColumn fx:id="colCost" text="Unit Cost" prefWidth="100"/>
+            <TableColumn fx:id="colGSTR" text="GST %" prefWidth="80"/>
+            <TableColumn fx:id="colTaxable2" text="Taxable" prefWidth="100"/>
+            <TableColumn fx:id="colTax" text="Tax" prefWidth="100"/>
+            <TableColumn fx:id="colLine" text="Line Total" prefWidth="110"/>
+        </columns>
+    </TableView>
+</VBox>

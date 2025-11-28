@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ppzpulse.ui.LockScreenController" spacing="10" alignment="CENTER" style="-fx-padding:20; -fx-background-color: white;">
+    <Label text="Enter PIN to unlock" style="-fx-font-size:14px; -fx-font-weight:bold;"/>
+    <PasswordField fx:id="pfPin" promptText="PIN" prefWidth="220"/>
+    <Label fx:id="lblMsg" textFill="red" wrapText="true"/>
+    <HBox spacing="10">
+        <Button text="Unlock" fx:id="btnUnlock"/>
+        <Button text="Exit App" fx:id="btnExit"/>
+    </HBox>
+</VBox>

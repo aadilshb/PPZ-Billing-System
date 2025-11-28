@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <style type="text/css">
+    body { font-family: DejaVu Sans, Arial, sans-serif; font-size: 11pt; }
+    h1 { font-size: 16pt; margin: 0; }
+    h2 { font-size: 13pt; margin: 8px 0 4px 0; }
+    .small { font-size: 9pt; color: #555; margin-bottom:6px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #999; padding: 6px; text-align: left; vertical-align: top; }
+    th { background: #f2f2f2; }
+    .right { text-align: right; }
+    .section { margin-top: 12px; }
+    .summary { margin-top: 12px; font-weight: bold; }
+    .muted { color:#666; font-size:9pt; }
+  </style>
+</head>
+<body>
+  <h1>{{shop_name}} — {{party_type}} Statement</h1>
+  <div class="small">Party: <b>{{party_name}}</b> | Period: {{from}} to {{to}} | GSTIN: {{shop_gstin}}</div>
+
+  <div class="section">
+    <div class="muted" style="font-weight: bold;">Opening Balance (as on {{from}} start): ₹ <b>{{opening_balance}}</b></div>
+  </div>
+
+  <div class="section">
+    <h2>A. Invoices Register</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th><th>Ref (Invoice No.)</th><th class="right">Amount</th><th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{invoices_rows}}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>B. Money Flow (Receipts / Payments)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th><th>Ref (Voucher / Details)</th><th class="right">Amount</th><th>Transaction</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{money_rows}}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="summary">
+    Closing Balance: <b>₹ {{closing_balance}}</b>
+  </div>
+</body>
+</html>

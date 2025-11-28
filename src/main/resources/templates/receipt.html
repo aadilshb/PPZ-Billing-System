@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <style type="text/css">
+    body { font-family: DejaVu Sans, Arial, sans-serif; font-size: 11pt; }
+    h1 { font-size: 16pt; margin: 0; }
+    .small { font-size: 9pt; color: #555; }
+    .row { display: flex; justify-content: space-between; }
+    .box { border: 1px solid #999; padding: 8px; margin-top: 6px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #999; padding: 6px; text-align: left; }
+    th { background: #f2f2f2; }
+    .right { text-align: right; }
+    /* Notes fallback */
+    .note[data-notes=""]::before { content: "-"; color: #555; }
+  </style>
+</head>
+<body>
+
+  <div class="row">
+    <div>
+      <h1>{{shop_name}}</h1>
+      <div>{{shop_address}}</div>
+      <div class="small">GSTIN: {{shop_gstin}}</div>
+    </div>
+    <div class="box">
+      <div><b>Receipt Voucher</b></div>
+      <div><b>No:</b> {{voucher_no}}</div>
+      <div><b>Date:</b> {{date}}</div>
+      <div><b>Mode:</b> {{mode}}</div>
+    </div>
+  </div>
+
+  <div class="box">
+    <b>Received From:</b><br/>
+    {{customer}}<br/>
+    {{customer_address}}<br/>
+    <span class="small">Mobile: {{customer_phone}}</span><br/>
+    <span class="small">{{customer_gstin}}</span>
+  </div>
+
+  <div class="box">
+    <b>Amount:</b> ₹ {{amount}}<br/>
+    <span class="small">({{amount_words}})</span>
+  </div>
+
+  <div class="box">
+    <b>Notes:</b> <span class="note" data-notes="{{notes}}">{{notes}}</span>
+  </div>
+  
+  <div class="small" style="margin-top:10px;">
+  <b>Shop Bank Details:</b><br/>
+  {{bank_details}}
+</div>
+
+  <div class="small" style="margin-top:10px;">
+    ** Computer generated receipt. No signature required. **
+  </div>
+</body>
+</html>

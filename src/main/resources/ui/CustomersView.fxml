@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ppzpulse.ui.CustomersController" spacing="8" style="-fx-padding: 12;">
+    <Label text="Customers" styleClass="headline"/>
+    <ToolBar>
+        <Button text="🔍 Search" fx:id="btnSearch"/>
+        <Button text="Add"    fx:id="btnAdd"/>
+        <Button text="Edit"   fx:id="btnEdit"/>
+        <Button text="Delete" fx:id="btnDelete"/>
+        <Button text="Refresh" fx:id="btnRefresh"/>
+    </ToolBar>
+
+    <TableView fx:id="table" prefHeight="480">
+        <columns>
+            <TableColumn fx:id="colName"      text="Name"       prefWidth="200"/>
+            <TableColumn fx:id="colGSTIN"     text="GSTIN"      prefWidth="160"/>
+            <TableColumn fx:id="colPhone"     text="Phone"      prefWidth="130"/>
+            <TableColumn fx:id="colStateCode" text="State Code" prefWidth="100"/>
+            <TableColumn fx:id="colAddress"   text="Address"    prefWidth="260"/>
+        </columns>
+    </TableView>
+</VBox>
+

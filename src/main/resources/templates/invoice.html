@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8"/>
+  <style type="text/css">
+    body { font-family: DejaVu Sans, Arial, sans-serif; font-size: 11pt; }
+    h1 { font-size: 16pt; margin: 0; }
+    .small { font-size: 9pt; color: #555; }
+    .row { display: flex; justify-content: space-between; }
+    .box { border: 1px solid #999; padding: 8px; margin-top: 6px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid #999; padding: 6px; text-align: left; }
+    th { background: #f2f2f2; }
+    .right { text-align: right; }
+    .totals td { border: none; }
+
+    /* Items table */
+    table.items { table-layout: auto; width: 100%; }
+    table.items th, table.items td { font-size: 10pt; padding: 4px 6px; }
+
+    /* Description column with HSN below */
+    table.items th:nth-child(2),
+    table.items td:nth-child(2) {
+      width: 18ch;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .desc { line-height: 1.2; }
+    .desc .hsn { display: block; font-size: 9pt; color: #555; }
+
+    /* Numeric cells */
+    .num { white-space: nowrap; text-align: right; }
+
+    /* GST column */
+    .gst .rate { display: block; font-size: 9pt; color: #555; white-space: nowrap; }
+  </style>
+</head>
+<body>
+
+  <div class="row">
+    <div>
+      <h1>{{shop_name}}</h1>
+      <div>{{shop_address}}</div>
+      <div class="small">GSTIN: {{shop_gstin}}</div>
+    </div>
+    {{duplicate}}
+    <div class="box">
+      <div><b>Invoice No. :</b> {{invoice_no}}</div>
+      <div><b>Date:</b> {{invoice_date}}</div>
+    </div>
+  </div>
+
+  <div class="box" style="margin-top:8px;">
+    <div><b>Payment Status:</b> {{payment_status}}</div>
+    {{payment_mode}}
+  </div>
+
+  <table style="width:100%; border-collapse: collapse; margin-top:8px;">
+    <tr>
+      <td style="width:50%; vertical-align:top; border:1px solid #999; padding:8px;">
+        <b>Bill To</b><br/>
+        {{billing_name}}<br/>
+        Phone: {{billing_phone}}<br/>
+        {{billing_address}}<br/>
+        <span class="small">{{billing_gstin_part}}State Code: {{billing_state}}</span>
+      </td>
+      <td style="width:50%; vertical-align:top; border:1px solid #999; padding:8px;">
+		  <b>Ship To</b><br/>
+		  {{shipto_name}}<br/>
+		  Phone: {{shipto_phone}}<br/>
+		  {{shipto_address}}<br/>
+		  <span class="small">State Code: {{shipto_state}}</span>
+		</td>
+    </tr>
+  </table>
+
+  <!-- Items table: 8 columns -->
+  <table class="items">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Description</th>
+        <th class="right">Qty</th>
+        <th class="right">Rate</th>
+        <th class="right">Disc</th>
+        <th class="right">Taxable</th>
+        <th class="right">GST</th>
+        <th class="right">Line Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{rows}}
+    </tbody>
+  </table>
+
+    <table class="totals">
+    <tr><td class="right" style="width:80%"><b>Taxable:</b></td><td class="right" style="width:20%">{{taxable}}</td></tr>
+    {{gst_rows}}
+    <tr><td class="right"><b>Round Off:</b></td><td class="right">{{round_off}}</td></tr>
+    <tr><td class="right"><b>Grand Total:</b></td><td class="right"><b>{{grand}}</b></td></tr>
+  </table>
+
+  <div class="box"><b>Amount in words:</b> {{amount_words}}</div>
+
+  <table style="width:100%; border:1px solid #999; border-collapse:collapse; margin-top:10px; font-size:10pt;">
+    <tr><th style="text-align:left; background:#f2f2f2;">Shop Bank Details</th></tr>
+    <tr><td>{{bank_details}}</td></tr>
+  </table>
+
+  <div class="small" style="margin-top:10px;">
+    ** Computer generated invoice. No signature required. **
+  </div>
+</body>
+</html>

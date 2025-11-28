@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ppzpulse.ui.SettingsController" spacing="10" style="-fx-padding: 12;">
+    <Label text="Shop Settings" styleClass="headline"/>
+    <GridPane hgap="10" vgap="8">
+	    <columnConstraints>
+	        <ColumnConstraints percentWidth="20"/>
+	        <ColumnConstraints percentWidth="80"/>
+	    </columnConstraints>
+	    <children>
+	        <!-- Row 0 -->
+	        <Label text="Shop Name*" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+	        <TextField fx:id="tfName" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+	
+	        <!-- Row 1 -->
+	        <Label text="GSTIN" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+	        <TextField fx:id="tfGSTIN" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+	
+	        <!-- Row 2 -->
+	        <Label text="Address" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+	        <TextArea fx:id="taAddress"
+	                  GridPane.rowIndex="2" GridPane.columnIndex="1"
+	                  prefRowCount="3" wrapText="true"/>
+	
+	        <!-- Row 3 -->
+	        <Label text="State Code*" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+	        <TextField fx:id="tfState" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+	
+	        <!-- Row 4 -->
+	        <Label text="Invoice Prefix*" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+	        <TextField fx:id="tfPrefix" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+	        
+	        <!-- Row 5 -->
+			<Label text="Receipt Prefix*" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+			<TextField fx:id="tfReceiptPrefix" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+			
+			<!-- Row 6 -->
+			<Label text="Payment Prefix*" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+			<TextField fx:id="tfPaymentPrefix" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+	
+	        <!-- Row 7 -->
+	        <Label text="Bank Details" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+	        <TextArea fx:id="taBank"
+	                  GridPane.rowIndex="7" GridPane.columnIndex="1"
+	                  prefRowCount="3" wrapText="true"/>
+	
+	        <!-- Row 8 -->
+	        <Label text="Rounding Mode" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+	        <ComboBox fx:id="cbRounding" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+	        
+	        <!-- Row 9 -->
+			<Label text="Backup Location" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+			<HBox spacing="6" GridPane.rowIndex="9" GridPane.columnIndex="1">
+			    <TextField fx:id="tfBackupDir" HBox.hgrow="ALWAYS"/>
+			    <Button text="Browse…" fx:id="btnBrowseBackup"/>
+			</HBox>
+			
+			<!-- Row 10 -->
+			<Label text="Auto-backup on exit" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+			<CheckBox fx:id="chkAutoBackup" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+			
+			<!-- row: PIN -->
+			<Label text="App PIN" GridPane.rowIndex="11" GridPane.columnIndex="0"/>
+			<HBox spacing="8" GridPane.rowIndex="11" GridPane.columnIndex="1">
+			    <Label fx:id="lblPinMasked" text="Not set"/>
+			    <Button text="Set PIN" fx:id="btnSetPin"/>
+			    <Button text="Change PIN" fx:id="btnChangePin"/>
+			    <Button text="Disable PIN" fx:id="btnDisablePin"/>
+			</HBox>
+			
+			<!-- row: Auto-lock -->
+			<Label text="Auto Lock" GridPane.rowIndex="12" GridPane.columnIndex="0"/>
+			<ComboBox fx:id="cbAutoLock" GridPane.rowIndex="12" GridPane.columnIndex="1"/>
+	    </children>
+	</GridPane>
+
+
+    <HBox spacing="10">
+	    <Button text="Save" fx:id="btnSave"/>
+	    <Button text="Reload" fx:id="btnReload"/>
+	    <Button text="Backup Now" fx:id="btnBackupNow"/>
+	</HBox>
+</VBox>

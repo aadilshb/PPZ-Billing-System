@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ppzpulse.ui.SalesHistoryController" spacing="10" style="-fx-padding: 12;">
+    <Label text="Sales History" styleClass="headline"/>
+    <ToolBar>
+	    <Label text="Customer"/>
+	    <Label fx:id="lblCustomer" text="(All)" style="-fx-font-weight:bold; -fx-padding:0 6 0 6;"/>
+	    <Button text="Search" fx:id="btnSearchCustomer"/>
+	    <Button text="Clear" fx:id="btnClearCustomer"/>
+	    <Label text="From"/>
+	    <DatePicker fx:id="dpFrom"/>
+	    <Label text="To"/>
+	    <DatePicker fx:id="dpTo"/>
+	    <Button text="Refresh" fx:id="btnRefresh"/>
+	    <Pane HBox.hgrow="ALWAYS"/>
+	
+	    <!-- ADDED: Status filter -->
+	    <Label text="Status" style="-fx-padding:0 6 0 6;"/>
+	    <ComboBox fx:id="cbStatus" prefWidth="120"/>
+	
+	    <!-- end status -->
+	
+	    <Button text="Open Invoice PDF" fx:id="btnOpenPdf" disable="true"/>
+	    <Button text="Reprint Invoice" fx:id="btnReprint" disable="true"/>
+	    <!-- ADDED: Cancel Sale button -->
+	    <Button text="Cancel Sale" fx:id="btnCancel" disable="true"/>
+	</ToolBar>
+
+    <TableView fx:id="tableSales" prefHeight="260">
+	    <columns>
+	        <TableColumn fx:id="colDate"    text="Date"        prefWidth="110"/>
+	        <TableColumn fx:id="colInvNo"   text="Invoice No"  prefWidth="140"/>
+	        <TableColumn fx:id="colCust"    text="Customer"    prefWidth="220"/>
+	        <TableColumn fx:id="colTaxable" text="Taxable"     prefWidth="100"/>
+	        <TableColumn fx:id="colCGST"    text="CGST"        prefWidth="90"/>
+	        <TableColumn fx:id="colSGST"    text="SGST/UTGST"  prefWidth="110"/>
+	        <TableColumn fx:id="colIGST"    text="IGST"        prefWidth="90"/>
+	        <TableColumn fx:id="colGrand"   text="Grand Total" prefWidth="110"/>
+	        <TableColumn fx:id="colPay"     text="Payment"     prefWidth="110"/>
+	        <TableColumn fx:id="colStatus"  text="Status"      prefWidth="100"/>
+	        <TableColumn fx:id="colCancelReason" text="Cancel Reason" prefWidth="240"/>
+	    </columns>
+	</TableView>
+
+    <Label text="Items" styleClass="headline"/>
+
+    <TableView fx:id="tableItems" prefHeight="220">
+        <columns>
+            <TableColumn fx:id="colPName"   text="Product"    prefWidth="220"/>
+            <TableColumn fx:id="colHSN"     text="HSN"        prefWidth="100"/>
+            <TableColumn fx:id="colQty"     text="Qty"        prefWidth="80"/>
+            <TableColumn fx:id="colPrice"   text="Unit Price" prefWidth="100"/>
+            <TableColumn fx:id="colDisc"    text="Discount"   prefWidth="90"/>
+            <TableColumn fx:id="colGSTR"    text="GST %"      prefWidth="80"/>
+            <TableColumn fx:id="colTaxable2" text="Taxable"   prefWidth="100"/>
+            <TableColumn fx:id="colTax"     text="Tax"        prefWidth="100"/>
+            <TableColumn fx:id="colLine"    text="Line Total" prefWidth="110"/>
+        </columns>
+    </TableView>
+</VBox>
